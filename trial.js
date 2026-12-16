@@ -380,32 +380,465 @@ function diceRoller() {
 }
 
 //NUMBER GUESSING GAME
-const computerGuess = Math.floor(Math.random() * 100) + 1;
+let computerGuess = Math.floor(Math.random() * 100) + 1;
 let attemptTimes = 5;
-function numbGuess() {
+function startGame() {
+  attemptTimes = 5;
+  computerGuess = Math.floor(Math.random() * 100) + 1;
+  document.getElementById("guessMessage").textContent = "";
+  attempts.textContent = "";
+  document.getElementById("secret") = "";
+}
 
+function numbGuess() {
   let number = Number(document.getElementById("secret").value);
   let attempts = document.getElementById("attempts");
   let guessMessage;
-  if (attemptTimes <= 0 ) {
-      document.getElementById("guessMessage").textContent = `Incorrect!Attempts Over`;
+  let store = [];
+  if (attemptTimes === 0) {
+    document.getElementById("guessMessage").textContent = `Incorrect!Attempts Over.The number was ${computerGuess}`;
     return;
   }
-  if (number == null || isNaN(number)) {
-    guessMessage = "Enter a valid number";
-  }
-  else if (number > computerGuess) {
-    guessMessage = "Too High";
-    attemptTimes--;
-  }
-  else if (number < computerGuess) {
-    guessMessage = "Too Low";
-    attemptTimes--;
-  }
-  else if (number === computerGuess) {
+
+  if (number === computerGuess) {
     guessMessage = "Correct";
+  } else {
+    if (document.getElementById("secret").value == "") {
+      guessMessage = "Enter a valid number";
+    }
+    else if (number > computerGuess) {
+      guessMessage = "Too High";
+      attemptTimes--;
+    }
+    else if (number < computerGuess) {
+      guessMessage = "Too Low";
+      attemptTimes--;
+    }
+  }
+  store.push(number);
+  document.getElementById("store").innerHTML = store.join(", ");
+  document.getElementById("guessMessage").textContent = `${guessMessage}`;
+  attempts.textContent = `Remaining ${attemptTimes} Attempts`;
+}
+
+//PASSWORD GENERATOR == TO BE REVISITED
+
+let passUpper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let passLower = 'abcdefghijklmnopqrstuvwxyz';
+let passNumber = '1234567890';
+let passSymbols = '!@#$%^&*()_+}{:|?><';
+let allPass = passUpper + passLower + passNumber + passSymbols;
+// let hasUpper = false;
+// let hasLower = false;
+// let hasNumber = false;
+// let hasSymbol = false;
+let generatedPass = "";
+for (let i = 0; i < 6; i++) {
+  let randPass = Math.floor(Math.random() * allPass.length);
+  generatedPass += allPass.charAt(randPass);
+  // generatedPass += generatedPass.includes(passUpper[i]) ? generatedPass : '';
+  // generatedPass += generatedPass.includes(passLower[i]) ? generatedPass : '';
+  // generatedPass += generatedPass.includes(passNumber[i]) ? generatedPass : '';
+  // generatedPass += generatedPass.includes(passSymbols[i]) ? generatedPass : '';
+
+
+}
+console.log(generatedPass);
+
+
+// let ACount = 0;
+// studentGrade.forEach(function (mark) {
+//   function getGrade() {
+//     if (mark.marks >= 70) {
+//       return "A - GRADE";
+//     }
+//     else if (mark.marks >= 50) {
+//       return "B - GRADE";
+//     }
+//     else if (mark.marks >= 30) {
+//       return "C - GRADE";
+//     }
+//   }
+//   let gradd = getGrade();
+//   if (gradd === "A - GRADE") {
+//     ACount++;
+//   }
+//   let stdName = mark.name.charAt(0).toUpperCase() + mark.name.slice(1).toLowerCase();
+//   console.log(stdName + " = > " + mark.marks + " = > " + getGrade());
+// }
+// );
+// console.log(ACount);
+
+
+// Shop revenue analyzer
+
+let revenueAdd = 0;
+const products = [{ name: "Keyboard", price: 2500, sold: 2 },
+{ name: "Piano", price: 3500, sold: 4 },
+{ name: "Guitar", price: 1000, sold: 1 },
+];
+
+
+
+function productRevenue(product) {
+  return product.price * product.sold;
+}
+const maps = products.map(productRevenue);
+console.log(maps);
+
+// products.forEach(function (product){
+//   let productResult = productRevenue(product);
+//   let capital = product.name.toUpperCase();
+//   console.log(`${capital} = ${productResult} `);
+//   revenueAdd += productResult;
+// }
+// );
+// console.log("Total Revenue = "+ revenueAdd);
+
+const removeBtn = document.getElementById("remove");
+const popUp = document.querySelector(".welcoming");
+
+// setTimeout(() => popUp.style.display = "block", 500);
+// removeBtn.onclick = function () {
+//   popUp.style.display = "none";
+// }
+// setTimeout(() => popUp.style.display = "none", 10000);
+
+//CAMPUS EXPENSE TRACKER
+
+const studentExpenses = [
+  { item: "Lunch", amount: 150, category: "Food" },
+  { item: "Printing", amount: 50, category: "School" },
+  { item: "Transport", amount: 100, category: "Travel" },
+  { item: "Snacks", amount: 80, category: "Food" },
+  { item: "Books", amount: 300, category: "School" }
+];
+
+const above100 = studentExpenses.filter(function (student) {
+  return student.amount > 100;
+});
+console.log(...above100);
+
+const expenseName = studentExpenses.map(function (student) {
+  return student.item;
+});
+console.log(expenseName);
+
+
+const addExpenses = studentExpenses.map(function (student) {
+  return student.amount;
+}).reduce(function (prev, next) {
+  return prev + next;
+});
+console.log(addExpenses);
+
+function addFood(prev, next) {
+  if (next.category === "Food") {
+    prev = prev + 1;
+  }
+  return prev;
+}
+const addedFood = studentExpenses.reduce(addFood, 0);
+console.log(addedFood);
+
+function displayItems(student) {
+  let statement = `${student.item} costs ksh ${student.amount} and is in ${student.category} category.`;
+  console.log(statement);
+}
+studentExpenses.forEach(displayItems);
+
+
+//CLASSES CHALLENGE
+//Challenge 
+
+class MobileMoney {
+  static totalAccounts = 0;
+  constructor(owner, balance) {
+    this.owner = owner;
+    this.balance = balance;
+    MobileMoney.totalAccounts++;
+  }
+  set balance(newBalance) {
+    if (newBalance >= 0) {
+      this._balance = newBalance;
+    }
+    else {
+      console.error("Invalid deposit");
+    }
+  }
+  get balance() {
+    return this._balance;
+  }
+  get accountStatus() {
+    if (this._balance < 500) {
+      return `Low Balance`;
+    }
+    else {
+      return (`Normal Balance`);
+    }
+  }
+  displayAccount() {
+    console.log(`Name: ${this.owner} Balance: ${this.balance} = ${this.accountStatus}`);
+  }
+}
+
+const account1 = new MobileMoney("Patrick", 500);
+const account2 = new MobileMoney("Patrick", 500);
+const account3 = new MobileMoney("Patrick", 500);
+console.log(account1.balance);
+console.log(MobileMoney.totalAccounts);
+
+account1.displayAccount();
+
+//online shopping order
+const prdt = {
+  name: "Piano",
+  price: 2000,
+  category: "Music",
+}
+// const {name,price} = prdt;
+// console.log(price);
+
+const custm = [{ name: "Patrick", town: "Nanyuki", number: "0716770241" }];
+
+class ProductChallenge {
+  static totalProducts = 0;
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+    ProductChallenge.totalProducts++;
+  }
+  set price(newPrice) {
+    if (newPrice < 0) {
+      console.error("Invalid price");
+    }
+    else {
+      this._price = newPrice;
+    }
+  }
+  get price() {
+    return this._price;
+  }
+  get stockStatus() {
+    if (this.stock <= 0) {
+      return "Out of stock";
+    }
+    else if (this.stock < 5) {
+      return "Low stock";
+    }
+    else {
+      return "In stock";
+    }
+  }
+  static displayTotal() {
+    console.log(`Total Products = ${ProductChallenge.totalProducts}`);
+  }
+  purchase(customer) {
+    let balance;
+    if (customer.money >= (this.price * customer.order) && this.stock >= customer.order) {
+      balance = customer.money - (this.price * customer.order);
+      console.log(`Purchase of ${this.name} successful.Your balance is ${balance}.`)
+    }
+    else {
+
+      if (customer.money < (this.price * customer.order)) {
+        console.log("You have insufficient fund for the order");
+      }
+      else {
+        console.log("Your order was unsuccessful we have low stock at the moment.");
+      }
+    }
+  }
+}
+
+const prdtCh1 = new ProductChallenge("sugar", 120, 5);
+const prdtCh2 = new ProductChallenge("Oil", 200, 2);
+const prdtCh3 = new ProductChallenge("Flour", 300, 0);
+console.log(prdtCh1.stockStatus);
+console.log(prdtCh1.price);
+ProductChallenge.displayTotal();
+
+class digitalProduct extends ProductChallenge {
+  constructor(name, price, stock, fileSize) {
+    super(name, price, stock)
+    this.fileSize = fileSize;
+  }
+}
+
+const digitalP = new digitalProduct("Photoshop", 1000, 1, "2gb");
+
+// const { name, price } = digitalP;
+// console.log(name);
+
+const prdcts = [prdtCh1, prdtCh2, prdtCh3, digitalP];
+
+function showDetails(product) {
+  console.log(`${product.name} = ${product.price} = ${product.stockStatus} `);
+}
+
+prdcts.forEach(showDetails);
+
+// function cheapProducts(product) {
+//   return product.price < 300;
+// }
+// const cheap = prdcts.filter(cheapProducts);
+// console.log(cheap);
+
+const cheap = prdcts.filter(product => product.price < 500);
+const cheapName = cheap.map(product => product.name);
+console.log(cheapName);
+const addTotal = prdcts.reduce((total, product) => {
+  return total + product.price;
+}, 0);
+console.log(addTotal);
+
+//customer class
+class Customers {
+  constructor(money, order) {
+    this.money = money;
+    this.order = order;
+  }
+}
+
+const cust1 = new Customers(2000, 1);
+const cust2 = new Customers(500, 3);
+
+digitalP.purchase(cust1);
+prdtCh1.purchase(cust2);
+
+//clock making
+
+function runClock() {
+  const date = new Date();
+  const hours = date.getHours().toString().padStart(2, 0);
+  const minutes = date.getMinutes().toString().padStart(2, 0);
+  const seconds = date.getSeconds().toString().padStart(2, 0);
+  document.getElementById("clock").textContent = `${hours}:${minutes}:${seconds}`;
+}
+runClock();
+setInterval(runClock, 1000);
+
+//CREATE ELEMENTS IN HTML DOCUMENT
+
+//STEP 1 CREATE THE ELEMENT
+
+const newH1 = document.createElement("h1");
+
+//STEP 2 ADD ATTRIBUTES / PROPERTIES
+
+newH1.textContent = "I am Patrick";
+newH1.id = "myHead";
+newH1.style.color = "tomato";
+newH1.style.textAlign = "center";
+
+//STEP 3 APPEND ELEMENT TO THE DOM
+
+// document.body.prepend(newH1);
+document.getElementById("box2").append(newH1);
+// const box2 = document.getElementById("box2");
+// document.body.insertBefore(newH1,box2);
+// const boxes = document.querySelectorAll(".box");
+// document.body.insertBefore(newH1,boxes[1]);
+
+//REMOVE HTML ELEMENT
+
+document.getElementById("box2").removeChild(newH1);
+document.getElementById("box2").addEventListener("click",
+  () => {
+    document.getElementById("box2").style.backgroundColor = "red";
+    document.getElementById("box2").textContent = "Clicked";
+  }
+);
+
+// MOUSE OVER
+
+document.getElementById("box2").addEventListener("mouseover",
+  () => {
+    document.getElementById("box2").style.backgroundColor = "red";
+    document.getElementById("box2").textContent = "Hovered";
+  }
+);
+document.getElementById("box2").addEventListener("mouseout",
+  () => {
+    document.getElementById("box2").style.backgroundColor = "white";
+    document.getElementById("box2").textContent = "Hover me";
+    document.getElementById("box2").style.transition = "1s";
+  }
+);
+
+const colorChanger = document.getElementById("colorChanger");
+const text_Change = document.getElementById("text_Change");
+colorChanger.style.fontSize = "1.2rem";
+colorChanger.style.backgroundColor = "rgba(96, 195, 214, 0.9)";
+colorChanger.style.color = "rgba(200, 87, 2, 0.9)";
+colorChanger.style.padding = "5px";
+colorChanger.style.borderRadius = "10px";
+text_Change.style.color = "green";
+colorChanger.addEventListener("mouseover",
+  () => {
+    colorChanger.style.backgroundColor = "rgba(9, 193, 230, 0.9)";
+    // colorChanger.style.transform = "rotateY(180deg)";
+    colorChanger.style.transition = "1s";
+  }
+);
+colorChanger.addEventListener("mouseout",
+  () => {
+    colorChanger.style.backgroundColor = "rgba(96, 195, 214, 0.9)";
+    colorChanger.style.transition = "1s";
+  }
+);
+const allBoxes = document.querySelectorAll(".box");
+colorChanger.addEventListener("click", () => {
+  for (box of allBoxes) {
+    box.style.backgroundColor = "red";
+  }
+});
+
+// keyup and keydown
+
+const box1 = document.getElementById("box1");
+const moveAmount = 10;
+let x = 0;
+let y = 0;
+
+document.addEventListener("keydown", (event) => {
+  if (event.key.startsWith("Arrow")) {
+    box1.textContent = "YOOOH";
+    box1.style.backgroundColor = "tomato";
+    event.preventDefault();
+    switch (event.key) {
+      case "ArrowUp":
+        y -= moveAmount;
+        break;
+      case "ArrowDown":
+        y += moveAmount;
+        break;
+      case "ArrowLeft":
+        x -= moveAmount;
+        break;
+      case "ArrowRight":
+        x += moveAmount;
+        break;
+    }
+    box1.style.top = `${y}px`;
+    box1.style.left = `${x}px`;
+  }
+});
+
+// hiding image
+
+const hide_image = document.getElementById("hide_image");
+const hide = document.getElementById("hide");
+
+hide.addEventListener("click", () => {
+  if (hide_image.style.visibility === "hidden") {
+    hide.textContent = "HIDE";
+    hide_image.style.visibility = "visible";
+  }
+  else {
+    hide.textContent = "SHOW";
+    hide_image.style.visibility = "hidden";
   }
 
-  document.getElementById("guessMessage").textContent = `${guessMessage}`;
-  attempts.textContent = `${attemptTimes}`;
-}
+});

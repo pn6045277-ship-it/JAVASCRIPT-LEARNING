@@ -416,7 +416,66 @@ footer ul .no-dot {
   border-radius: 10px;
   font-size: 1.1em;
   color: white;
+  margin-bottom: 20px;
 }
 .guess:active{
   background: linear-gradient(to right,rgb(0, 115, 255),rgb(4, 79, 255), rgb(0, 229, 255)) ;
+}
+.btns{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.welcoming{
+  border: 2px solid purple;
+  padding: 20px 10px;
+  left: 20px;
+  text-align: center;
+  width: 350px;
+  color: white;
+  background-color: purple;
+  border-radius: 10px;
+  position: fixed;
+  top: 20px;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  display: none;
+}
+#remove{
+  color: white;
+  font-size: 1rem;
+  background-color: rgb(167, 3, 167);
+  position: relative;
+  top: -10px;
+  left: 100px;
+  padding: 10px;
+  border: none;
+  clip-path: circle();
+  
+}
+#clock {
+  color: gold;
+  margin-bottom: 20px;
+  font-size: clamp(1.5rem,5vw,3.5rem);
+}
+.box{
+  border: 3px solid;
+  height: 125px;
+  width: 100%;
+}
+#box1{
+  width: 200px;
+  position: relative;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+#hide{
+  font-size: 1.1rem;
+  margin: 20px;
+  padding: 10px 20px;
 }

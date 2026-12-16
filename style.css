@@ -15,9 +15,9 @@ button{
   cursor: pointer;
   transition: background-color 0.3s;
 }
-button:hover{
+/* button:hover{
   background-color: rgba(169, 4, 169, 0.988);
-}
+} */
 #countLabel{
   display: block;
   margin-left: 10px;
@@ -50,4 +50,166 @@ button:hover{
 .form p{
   font-size: 1.5em;
   color: rgb(32, 48, 218);
+}
+.welcoming{
+  border: 2px solid purple;
+  padding: 10px 20px;
+  text-align: center;
+  width: 300px;
+  color: white;
+  background-color: purple;
+  border-radius: 10px;
+  position: fixed;
+  top: 20px;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  display: none;
+}
+#remove{
+  color: white;
+  font-size: 1.5rem;
+  background-color: rgb(167, 3, 167);
+  position: relative;
+  top: -20px;
+  left: 100px;
+  padding: 2px 5px;
+}
+.clock{
+  background-size: cover;
+  height: 50vh;
+  position: absolute;
+  width: 80%;
+  z-index: 1000;
+  top: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+}
+#clock{
+  color: rgb(195, 0, 255);
+  backdrop-filter: blur(1px);
+  padding: 100px;
+  font-size: 6rem;
+  font-family: monospace;
+}
+#watch_container{
+  border: 2px solid gold;
+  padding: 20px;
+  width: 400px;
+  text-align: center;
+  border-radius: 10px;
+}
+#display{
+  font-size: 3rem;
+  color: blue;
+  text-shadow: 2px 2px 2px rgba(0, 0, 255, 0.597);
+}
+#resetClock{
+  background-color: green;
+}
+#startClock{
+  background-color: blue;
+}
+#stopClock{
+  background-color: red;
+}
+#stopwatch{
+  color: green;
+  font-size: 3rem;
+}
+#calculator{
+  width: 250px;
+  border: 2px solid chartreuse;
+  padding: 10px;
+  margin: 30px 20px;
+  border-radius: 10px;
+  background-color: rgba(7, 23, 1, 0.781);
+  overflow: hidden;
+}
+#calculator input{
+  width: 85%;
+  padding: 10px 15px;
+  background-color: rgb(4, 4, 4);
+  border: 1px solid chartreuse;
+  border-radius: 5px;
+  font-size: 1.3rem;
+  text-align: right;
+  color: white;
+  font-size: 2rem;
+}
+#keys{
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+#keys button{
+  font-size: 2rem;
+  border-radius: 50%;
+  margin-top: 5px;
+  padding: 5px;
+  color: chartreuse;
+  background-color: rgba(0, 0, 0, 0.345);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+#keys button:hover{
+  background-color: rgba(0, 0, 0, 0.545);
+}
+#keys button:active{
+  background-color: black;
+}
+#keys .operator{
+  background-color: rgba(90, 177, 3, 0.456);
+  color: white;
+}
+#keys .operator:hover{
+background-color: rgba(90, 177, 3, 0.656);
+}
+#keys .operator:active{
+  background-color: rgba(90, 177, 3);
+}
+#classListBtn{
+  font-size: 2rem;
+  margin: 10px;
+}
+.enabledBtn{
+  background-color: hsl(240, 92%, 38%);
+  color: white;
+}
+.hover{
+  background-color: tomato;
+}
+.out{
+  background-color: red;
+}
+.disabled{
+  background-color: grey;
+}
+#classListHead{
+  font-size: 3rem;
+}
+.Btn1{
+  background-color: blanchedalmond;
+  color: black;
+  font-size: 1.5rem;
+}
+#cart{
+  background: none;
+  color: rgb(132, 0, 255);
+  font-size: 2rem;
+  position: relative;
+}
+#addedCart{
+  position: absolute;
+  background-color: rgb(161, 7, 7);
+  padding: 5px;
+  clip-path: circle();
+  color: white;
+  left: 50px;
+  z-index: 100;
+  top: -10px;
+  font-size: 0.7rem;
+}
+.cart{
+  position: relative;
 }

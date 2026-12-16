@@ -12,6 +12,9 @@
 
   <!--STUDENT FINANCE ANALYZER  -->
   <header>
+    <div class="clock">
+      <h2 id="clock">00:00:00</h2>
+    </div>
     <h1 class="head-text">Student Financial & Performance Analyzer</h1>
     <p class="par">Enter your details below to get your
       financial summary and academic report.
@@ -297,12 +300,41 @@
     <h2>Can you beat the computer</h2>
     <p>I'm thinking of a number between 1 and 100</p>
 
-    <input type="number" id="secret" ><br>
-    <button class="guess" onclick="numbGuess()">Guess</button>
-    <h2 id="attempts"></h2>
+    <input type="number" id="secret"><br>
+    <div class="btns">
+      <button class="guess" onclick="numbGuess()">Guess</button>
+      <button class="guess" onclick="startGame()">Start</button>
+    </div>
+    <p id="attempts"></p>
     <p id="guessMessage"></p>
+    <p id="store"></p>
 
   </div>
+
+  <div class="welcoming">
+    <div>
+      <button id="remove">X</button>
+      <h2>Welcome in my website</h2>
+      <p>Scroll to know more about Patrick</p>
+    </div>
+  </div>
+
+  <div id="box2" class="box">
+    <p>Box2</p>
+  </div>
+  <div id="box3" class="box">
+    <p>Box3</p>
+  </div>
+  <div id="box4" class="box">
+    <p>Box4</p>
+  </div>
+  <button id="colorChanger"><span id="text_Change">Change colors</span> </button>
+  <div id="box1" class="box">
+    <p>Box1</p>
+  </div>
+
+  <button id="hide">HIDE</button><br>
+  <img  src="pics/3.jpg" alt="" id="hide_image" width="200px">
 
   <footer>
     <ul>
