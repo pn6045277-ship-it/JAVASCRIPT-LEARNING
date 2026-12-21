@@ -2424,7 +2424,6 @@ myButt.forEach((button) => {
 
 myButt = document.querySelectorAll(".myButton");
 console.log(myButt);
-
 myButt.forEach((button) => {
   button.addEventListener("click", () => {
     button.remove();
@@ -2433,6 +2432,7 @@ myButt.forEach((button) => {
   });
 });
 
+
 // classlist = Element property in javascript used to interact with
 //             an element's list of classes (css classes)
 //             Allows you to make reusable classes for many elements
@@ -2440,6 +2440,7 @@ myButt.forEach((button) => {
 
 // add()
 // remove()
+
 const classListBtn = document.getElementById("classListBtn");
 classListBtn.classList.add("enabledBtn");
 classListBtn.classList.remove("enabledBtn");
@@ -2487,9 +2488,19 @@ Btn1.forEach((button) => {
 const addCart = document.querySelectorAll("#addCart");
 let addedCart = document.getElementById("addedCart");
 let countCart = 0;
+const notification = document.getElementById("notification");
 addCart.forEach((button) => {
   button.addEventListener("click", () => {
     countCart += 1;
-    addedCart.textContent = countCart;
+    button.textContent = "Adding";
+    setTimeout(function () {
+      addedCart.style.display = "block";
+      addedCart.textContent = countCart;
+      button.textContent = "Add to Cart";
+      notification.style.display = "block";
+    }, 500);
+    setTimeout(() => {
+      notification.style.display = "none";
+    }, 2000);
   });
 });
