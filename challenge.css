@@ -75,7 +75,7 @@ form {
     border: 1px solid blue;
     outline: none;
   }
-  input:focus{
+  input:focus {
     outline: 2px solid blue;
     /* outline-offset: 1px; */
     /* outline-style: dashed; */
@@ -91,7 +91,7 @@ form {
     font-size: 1.05rem;
     outline: none;
   }
-  textarea:focus{
+  textarea:focus {
     outline: 2px solid blue;
   }
   button {
@@ -198,3 +198,73 @@ li {
   left: 210px;
   margin: 0;
 } */
+.containerQuiz {
+  margin: 0 5rem;
+  background-color: rgb(227, 223, 223);
+  padding: 10px;
+  margin-bottom: 20px;
+  .faqContainer {
+    text-align: center;
+    padding-bottom: 50px;
+    padding: 20px;
+
+    h1 {
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    }
+    button{
+      margin-top: 20px;
+      width: 100%;
+      padding: 5px;
+      background-color: rgba(0, 0, 0, 0.698);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    }
+    button:hover{
+      background-color: rgba(0, 0, 0, 0.835);
+      transition: 0.5s;
+      cursor: pointer;
+    }
+    button:active{
+      background-color: black;
+    }
+  }
+  .displayContainer {
+    background-color: white;
+    margin-bottom: 10px;
+    box-shadow: 2px 2px 2px rgb(92, 91, 91);
+    padding: 10px 20px;
+    
+    .quiz {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      button {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: orangered;
+        cursor: pointer;
+      }
+      .hideAnswer{
+        display: none;
+      }
+    }
+    p{
+      margin-top: 10px;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      
+    }
+    .showText{
+      display: none;
+    }
+    .blockShow{
+      display: block;
+    }
+  }
+}

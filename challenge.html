@@ -49,115 +49,79 @@
       <button id="submit">Update</button>
     </form>
 
+    <!-- GROCERY PROJECT WISHLIST -->
+
     <div class="listContainer">
       <h2>Grocery Wish list</h2>
       <input id="item" type="text" placeholder="Enter item name" />
       <button id="addItem">Add Item</button>
       <div class="list">
-        <ul ></ul>
+        <ul></ul>
       </div>
-      <p>Items added: <span id="addedItems">0</span> </p>
+      <p>Items added: <span id="addedItems">0</span></p>
       <p id="errorText"></p>
     </div>
 
-    <script>
-      const addButton = document.createElement("button");
-      // addButton.textContent = "Button";
-      // addButton.classList = "li";
-      // document.body.append(addButton);
-      // const deleteBtn = document.getElementById("delete").value;
+    <!-- INTERACTIVE FAQ SECTION -->
+    <div class="containerQuiz">
+      <div class="faqContainer">
+        <h1>Frequently Asked Questions</h1>
+        <p>Here Are some of our FAQs. If you have any other questions.</p>
+        <p>You'd like answered please feel free to Email us.</p>
+        <button id="showAll">Show all Answers</button>
+      </div>
 
-      const addedItems = document.getElementById("addedItems");
-      let addedItemsCount = 0;
-      let boughtItemsCount = 0;
-      let boughtItems = document.getElementById("boughtItems");
-      const addItem = document.getElementById("addItem");
-      const itemInput = document.getElementById("item");
-      const errorText = document.getElementById("errorText");
-      addItem.addEventListener("click", () => {
-        let item = itemInput.value;
-        if (item === "") {
-          errorText.textContent = "No item added";
-          errorText.style.color = "red";
-          errorText.style.fontSize = "1rem";
-          errorText.style.marginLeft = "20px";
-        } else {
-          errorText.textContent = "";
-          addedItemsCount += 1;
-          addedItems.textContent = addedItemsCount;
-          let itemSaved = document.createElement("li");
-          let buttonDiv = document.createElement("div");
-          buttonDiv.classList = "buttons";
-          let deleteBtn = document.createElement("button");
-          let cancelBtn = document.createElement("button");
-          cancelBtn.textContent = "Done";
-          cancelBtn.classList = "cancel";
-          itemSaved.classList = "list";
-          deleteBtn.classList = "delete";
-          item = item.charAt(0).toUpperCase().slice(0,1) + item.toLowerCase().slice(1) ;
-          itemSaved.textContent = item;
-          deleteBtn.textContent = "Delete";
-          buttonDiv.appendChild(cancelBtn);
-          buttonDiv.appendChild(deleteBtn);
-          itemSaved.appendChild(buttonDiv);
-          document.body.appendChild(itemSaved);
-          itemInput.value = "";
-          itemInput.focus();
-          deleteBtn.addEventListener("click", () => {
-            itemSaved.remove();
-            deleteBtn.remove();
-            addedItemsCount -= 1;
-            addedItems.textContent = addedItemsCount;
-          });
-          cancelBtn.addEventListener("click", () => {
-            itemSaved.style.textDecoration = "2px line-through red";
-            itemSaved.style.color = "red";
-          });
-          
-        }
-      });
+      <!-- QUESTIONS PART -->
 
-      let header = document.getElementById("header");
-      let description = document.getElementById("description");
-      const changeProfile = document.getElementById("changeProfile");
-      const form = document.querySelector(".container1");
+      <div class="quizContainer">
+        <div class="displayContainer">
+          <h2 class="quiz">
+            How to create an account?<button class="getAnswer">
+              <i class="fa-solid fa-angle-down"></i>
+            </button><button class="hideAnswer">
+              <i class="fa-solid fa-angle-down"></i>
+            </button>
+          </h2>
+          <p class="showText">
+            Click the top button labeled <a href="#">Register</a> and fill in
+            the form to create an account.
+          </p>
+        </div>
+        <div class="displayContainer">
+          <h2 class="quiz">
+            What is HTML?<button class="getAnswer">
+              <i class="fa-solid fa-angle-down"></i>
+            </button>
+          </h2>
+          <p class="showText">
+            HyperText Markup Language used to structure a webpage.
+          </p>
+        </div>
+        <div class="displayContainer">
+          <h2 class="quiz">
+            What is CSS?<button class="getAnswer">
+              <i class="fa-solid fa-angle-down"></i>
+            </button>
+          </h2>
+          <p class="showText">
+            Cascading Stylesheet used to style content in a HTML document.
+          </p>
+        </div>
+        <div class="displayContainer">
+          <h2 class="quiz">
+            What is DOM Manipulation?<button class="getAnswer">
+              <i class="fa-solid fa-angle-down"></i>
+            </button>
+          </h2>
+          <p class="showText">
+            It is way in which javascript interacts with HTML document.
+          </p>
+        </div>
+      </div>
+    </div>
 
-      let firstName = document.getElementById("firstName");
-      let lastName = document.getElementById("lastName");
-      let submit = document.getElementById("submit");
-      let error = document.getElementById("error");
-      error.style.color = "red";
-      // getting the elements and values
-      changeProfile.addEventListener("click", () => {
-        form.style.display = "block";
-        firstName.focus();
-        firstName.value = "";
-        lastName.value = "";
-        Details.value = "";
-        submit.addEventListener("click", (e) => {
-          firstName = firstName.value.trim();
-          lastName = lastName.value.trim();
-          Details = Details.value.trim();
+    <script src="challenge.js" >
 
-          if (firstName == "" || lastName == "" || Details == "") {
-            error.textContent = "Please fill in all the fields";
-          } else {
-            e.preventDefault();
-            firstName =
-              firstName.charAt(0).toUpperCase().slice() +
-              firstName.toLowerCase().slice(1);
-            lastName =
-              lastName.charAt(0).toUpperCase().slice() +
-              lastName.toLowerCase().slice(1);
-            header.textContent = firstName + " " + lastName;
-            description.textContent = Details;
-            form.style.display = "none";
-          }
-        });
-      });
-      document.getElementById("remove").onclick = () => {
-        form.style.display = "none";
-      };
     </script>
   </body>
 </html>

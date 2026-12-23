@@ -2432,7 +2432,6 @@ myButt.forEach((button) => {
   });
 });
 
-
 // classlist = Element property in javascript used to interact with
 //             an element's list of classes (css classes)
 //             Allows you to make reusable classes for many elements
@@ -2504,3 +2503,42 @@ addCart.forEach((button) => {
     }, 2000);
   });
 });
+
+// IMAGE SLIDER PROJECT
+
+const slides = document.querySelectorAll(".slides img");
+let slideIndex = 0;
+
+let intervalId = null;
+// initializeSlider();
+
+// Display  the image after all the content is loaded
+document.addEventListener("DOMContentLoaded", initializeSlider);
+function initializeSlider() {
+  if (slides.length > 0) {
+    slides[slideIndex].classList.add("displaySlide");
+    intervalId = setInterval(nextSlide, 5000);
+  }
+
+}
+function showSlide(index) {
+  if(index >= slides.length){
+    slideIndex = 0;
+  }
+  else if(index < 0){
+    slideIndex = slides.length - 1;
+  }
+  slides.forEach(slide => {
+    slide.classList.remove("displaySlide");
+  });
+  slides[slideIndex].classList.add("displaySlide")
+}
+function prevSlide() {
+  slideIndex --;
+  showSlide(slideIndex);
+  clearInterval(intervalId);
+}
+function nextSlide() {
+  slideIndex ++;
+  showSlide(slideIndex);
+}
