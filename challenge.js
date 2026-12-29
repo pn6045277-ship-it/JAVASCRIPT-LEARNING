@@ -1,3 +1,5 @@
+// const { createElement } = require("react");
+
 let header = document.getElementById("header");
 let description = document.getElementById("description");
 const changeProfile = document.getElementById("changeProfile");
@@ -55,14 +57,17 @@ let boughtItems = document.getElementById("boughtItems");
 const addItem = document.getElementById("addItem");
 const itemInput = document.getElementById("item");
 const errorText = document.getElementById("errorText");
+const ulContainer = document.querySelector(".ulContainer");
+if (addedItemsCount === 0) {
+  ulContainer.style.display = "none";
+}
 addItem.addEventListener("click", () => {
   let item = itemInput.value;
   if (item === "") {
     errorText.textContent = "No item added";
-    errorText.style.color = "red";
-    errorText.style.fontSize = "1rem";
-    errorText.style.marginLeft = "20px";
+    itemInput.focus();
   } else {
+    ulContainer.style.display = "block";
     errorText.textContent = "";
     addedItemsCount += 1;
     addedItems.textContent = addedItemsCount;
@@ -73,7 +78,6 @@ addItem.addEventListener("click", () => {
     let cancelBtn = document.createElement("button");
     cancelBtn.textContent = "Done";
     cancelBtn.classList = "cancel";
-    itemSaved.classList = "list";
     deleteBtn.classList = "delete";
     item =
       item.charAt(0).toUpperCase().slice(0, 1) + item.toLowerCase().slice(1);
@@ -82,7 +86,7 @@ addItem.addEventListener("click", () => {
     buttonDiv.appendChild(cancelBtn);
     buttonDiv.appendChild(deleteBtn);
     itemSaved.appendChild(buttonDiv);
-    document.body.appendChild(itemSaved);
+    ulContainer.appendChild(itemSaved);
     itemInput.value = "";
     itemInput.focus();
     deleteBtn.addEventListener("click", () => {
@@ -90,6 +94,9 @@ addItem.addEventListener("click", () => {
       deleteBtn.remove();
       addedItemsCount -= 1;
       addedItems.textContent = addedItemsCount;
+      if (addedItemsCount === 0) {
+        ulContainer.style.display = "none";
+      }
     });
     cancelBtn.addEventListener("click", () => {
       itemSaved.style.textDecoration = "2px line-through red";
@@ -103,12 +110,15 @@ addItem.addEventListener("click", () => {
 const getAnswer = document.querySelectorAll(".quiz");
 const showText = document.querySelectorAll(".showText");
 const showAll = document.getElementById("showAll");
+const getAnswerBtn = document.querySelectorAll(".getAnswer");
+
 getAnswer.forEach((button) => {
+  let btnClicked = false;
   button.addEventListener("click", () => {
     const container = button.closest(".displayContainer");
     let displayedText = container.querySelector(".showText");
-
     let wasOpen = displayedText.classList.contains("blockShow");
+    let rotateBtn = button.closest(".getAnswer");
     showText.forEach((text) => {
       if (text.classList.contains("blockShow")) {
         text.classList.remove("blockShow");
@@ -122,7 +132,7 @@ getAnswer.forEach((button) => {
       showAll.textContent = "Show all Answers";
     }
   });
-  let btnClicked = false;
+
   showAll.addEventListener("click", () => {
     if (btnClicked) {
       showText.forEach((text) => {
@@ -139,3 +149,143 @@ getAnswer.forEach((button) => {
     }
   });
 });
+
+// SHOPPING CART PROGRAM CODE
+
+const shoppingCartBtn = document.getElementById("shoppingCartBtn");
+const addedToCartCount = document.getElementById("addedToCartCount");
+const cartItems = document.querySelector(".cartItems");
+const addCartBtn = document.querySelectorAll(".addCartBtn");
+const ItemsAddedDisplay = document.getElementById("ItemsAddedDisplay");
+const cartContainer = document.querySelector(".cartContainer");
+let itemsCount = 0;
+let itemsAddedCartCount = 0;
+const ItemArray = [];
+
+// ADDING TO CART THE ITEMS PROGRAM
+
+addCartBtn.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (itemsCount === 1) {
+      ItemsAddedDisplay.textContent = `${itemsCount} Item`;
+    } else {
+      ItemsAddedDisplay.textContent = `${itemsCount} Items`;
+    }
+    const container = button.closest(".cards");
+    const objectName = container.querySelector(".objectName").textContent;
+    const objectPic = container.querySelector(".objectPic").src;
+    const objectDescription =
+      container.querySelector(".objectDescription").textContent;
+    const objectPrice =
+      container.querySelector(".objectPrice span").textContent;
+
+    let searchResult = ItemArray.find((item) => item.name === objectName);
+    if (searchResult === undefined) {
+      ItemArray.push({
+        picture: objectPic,
+        name: objectName,
+        description: objectDescription,
+        price: objectPrice,
+        quantity: 1,
+      });
+      itemsCount += 1;
+      itemsAddedCartCount += 1;
+      addedToCartCount.style.display = "block";
+      addedToCartCount.textContent = itemsCount;
+      const cartDiv = document.createElement("div");
+      cartDiv.dataset.product = objectName;
+      const descriptionDiv = document.createElement("div");
+      descriptionDiv.classList = "descriptionDiv";
+      cartDiv.classList = "cart";
+      const ItemImage = document.createElement("img");
+      const ItemName = document.createElement("h3");
+      const ItemDescription = document.createElement("p");
+      const ItemPrice = document.createElement("h3");
+      const quantityDiv = document.createElement("div");
+      const addItemButton = document.createElement("button");
+      const decreaseItemButton = document.createElement("button");
+      const removeItemButton = document.createElement("button");
+      const quantityAdded = document.createElement("p");
+      ItemPrice.textContent = `Ksh.${objectPrice}`;
+      ItemImage.src = objectPic;
+      ItemName.textContent = objectName;
+      ItemDescription.textContent = objectDescription;
+      addItemButton.textContent = "+";
+      decreaseItemButton.textContent = "-";
+      removeItemButton.textContent = "x";
+      removeItemButton.classList = "removeItemButton";
+      quantityAdded.textContent = 1;
+      cartItems.appendChild(cartDiv);
+      cartDiv.appendChild(ItemImage);
+      cartDiv.appendChild(descriptionDiv);
+      descriptionDiv.appendChild(ItemName);
+      descriptionDiv.appendChild(ItemDescription);
+      descriptionDiv.appendChild(quantityDiv);
+      quantityDiv.appendChild(decreaseItemButton);
+      quantityDiv.appendChild(quantityAdded);
+      quantityDiv.appendChild(addItemButton);
+      cartDiv.appendChild(ItemPrice);
+      cartDiv.appendChild(removeItemButton);
+    } else {
+      searchResult.quantity += 1;
+      document.querySelector(".cart[data-product = ']")
+      quantityAdded.textContent = searchResult.quantity;
+    }
+  });
+});
+
+// display the cart container
+
+shoppingCartBtn.addEventListener("click", () => {
+  cartContainer.classList.add("blockDisplay");
+  const RemovecartBtn = document.querySelectorAll(".removeItemButton");
+  RemovecartBtn.forEach((button) => {
+    button.addEventListener("click", () => {
+      const cartCard = button.closest(".cart");
+      cartCard.remove();
+      itemsCount -= 1;
+      if (itemsCount === 1) {
+        ItemsAddedDisplay.textContent = `${itemsCount} Item`;
+      } else {
+        ItemsAddedDisplay.textContent = `${itemsCount} Items`;
+      }
+      if (itemsCount === 0) {
+        addedToCartCount.style.display = "none";
+      } else {
+        addedToCartCount.textContent = itemsCount;
+      }
+    });
+  });
+});
+
+// REMOVE CART BUTTON
+
+document
+  .getElementById("removeCartContainer")
+  .addEventListener("click", function removeCartContainer() {
+    cartContainer.classList.remove("blockDisplay");
+  });
+
+// Image display
+
+// const ImageContainer = document.querySelectorAll(".objectPic");
+// ImageContainer.forEach((image) => {
+//   image.addEventListener("click", () => {
+//     const card = image.closest(".cards");
+//     const picture = document.createElement("img");
+//     picture.src = card.querySelector(".objectPic").src;
+//     picture.classList = "picture";
+
+//     document.body.append(picture);
+//   });
+// });
+
+const Array = [
+  { name: "Mouse", price: 200 },
+  { name: "Keyboard", price: 250 },
+];
+const foundItem = Array.find((item) => item.name === "Mouse");
+if (foundItem !== undefined) {
+  foundItem.price += 200;
+  console.log(foundItem.price);
+}

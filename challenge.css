@@ -141,30 +141,30 @@ form {
   input {
     padding: 5px;
     font-size: 0.9rem;
+    outline: none;
+  }
+  input:focus {
+    border: 2px solid black;
   }
 }
 .list {
-  margin: 0 20px;
   width: 250px;
-  margin-top: 2px;
-}
-li {
-  padding: 5px 10px;
-  border: 0.001rem solid blue;
-  border-radius: 5px;
-  list-style: none;
-  width: 100%;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: rgba(78, 213, 225, 0.268);
-  .list {
-    font-size: 1.3rem;
+  margin-top: 10px;
+  .ulContainer {
+    margin: 0;
+    padding: 5px;
+    background-color: rgba(106, 255, 0, 0.512);
+    li {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      border: 1px solid blue;
+      padding: 5px;
+    }
   }
   .delete {
-    background-color: rgb(87, 0, 0);
-    color: red;
+    background-color: rgba(76, 1, 1, 0.9);
+    color: rgb(254, 33, 33);
     padding: 2px 5px;
     font-size: 0.8rem;
     border: none;
@@ -192,12 +192,13 @@ li {
   border-radius: 50%;
   color: white;
 }
-/* .delete{
-  position: relative;
-  top: -25px;
-  left: 210px;
-  margin: 0;
-} */
+#errorText {
+  color: red;
+  font-size: 1.2rem;
+}
+
+/* FAQ PROGRAM STYLING */
+
 .containerQuiz {
   margin: 0 5rem;
   background-color: rgb(227, 223, 223);
@@ -214,7 +215,7 @@ li {
     p {
       font-size: clamp(1.1rem, 2.5vw, 1.3rem);
     }
-    button{
+    button {
       margin-top: 20px;
       width: 100%;
       padding: 5px;
@@ -224,12 +225,12 @@ li {
       border-radius: 20px;
       font-size: clamp(1.1rem, 2.5vw, 1.3rem);
     }
-    button:hover{
+    button:hover {
       background-color: rgba(0, 0, 0, 0.835);
       transition: 0.5s;
       cursor: pointer;
     }
-    button:active{
+    button:active {
       background-color: black;
     }
   }
@@ -238,7 +239,7 @@ li {
     margin-bottom: 10px;
     box-shadow: 2px 2px 2px rgb(92, 91, 91);
     padding: 10px 20px;
-    
+
     .quiz {
       display: flex;
       align-items: center;
@@ -251,20 +252,264 @@ li {
         color: orangered;
         cursor: pointer;
       }
-      .hideAnswer{
+      .changeBtn {
+        transform: rotateX(180deg);
+      }
+      .hideAnswer {
         display: none;
       }
     }
-    p{
+    p {
       margin-top: 10px;
       font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-      
     }
-    .showText{
+    .showText {
       display: none;
     }
-    .blockShow{
+    .blockShow {
       display: block;
     }
+  }
+}
+
+/* shopping cart program styling */
+
+#ourProduct {
+  text-align: center;
+  color: orangered;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.cartDiv {
+  position: relative;
+  width: 30px;
+  margin: 10px 50%;
+  #addedToCartCount {
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    background-color: rgb(255, 68, 0);
+    color: white;
+    padding: 4px;
+    clip-path: circle();
+    font-size: 0.8rem;
+    display: none;
+  }
+}
+#shoppingCartBtn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  width: 100%;
+}
+.containerSection {
+  margin: 1rem 5rem;
+  background-color: rgb(245, 245, 245);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  padding: 20px 0;
+  justify-content: center;
+  .cards {
+    background-color: rgb(255, 255, 255);
+    box-shadow: 1px 1px 5px;
+    display: flex;
+    flex-direction: column;
+    img {
+      object-fit: contain;
+      width: 100%;
+      height: 200px;
+    }
+    .itemDescription {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      .objectName {
+        margin-bottom: 5px;
+        font-size: clamp(1.2rem, 2vw, 1.5rem);
+      }
+      .objectDescription {
+        margin-bottom: 5px;
+        font-size: clamp(1.1rem, 2vw, 1.2rem);
+      }
+      .objectPrice {
+        font-size: clamp(1.1rem, 2vw, 1.2rem);
+        color: rgb(255, 68, 0);
+        margin-bottom: 15px;
+        margin-top: auto;
+      }
+      .addCartBtn {
+        width: 100%;
+        padding: 5px 10px;
+        background-color: orangered;
+        border: none;
+        font-size: clamp(1.05rem, 2vw, 1.2rem);
+        color: white;
+        font-weight: 700;
+      }
+      .addCartBtn:hover {
+        cursor: pointer;
+        scale: 1.05;
+      }
+    }
+  }
+  .cards:hover {
+    box-shadow: 1px 3px 7px rgba(119, 33, 1, 0.368);
+    scale: 1.01;
+    transition: 0.5s;
+    .itemDescription {
+      transition: 0.5s;
+    }
+  }
+}
+
+.cartContainer {
+  position: fixed;
+  min-width: 80%;
+  background-color: white;
+  box-shadow: 1px 3px 5px rgb(108, 108, 108);
+  z-index: 1000;
+  top: 30px;
+  padding: 30px;
+  margin: 20px 5rem;
+  display: none;
+  max-height: 90vh;
+  h2 {
+    margin-bottom: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    #ItemsAddedDisplay {
+      font-weight: 400;
+      font-size: 1rem;
+    }
+  }
+  .cartItems {
+    display: flex;
+    max-height: 60vh;
+    flex-direction: column;
+    gap: 20px;
+    justify-self: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    .cart {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 30px;
+      border-top: 1px solid;
+      padding: 10px 20px 10px 5px;
+      align-items: center;
+      .descriptionDiv {
+        div {
+          margin-top: 20px;
+          display: flex;
+          align-items: center;
+          width: 100px;
+          button {
+            margin-right: 10px;
+            padding: 2px;
+            text-align: center;
+            font-size: 1.5rem;
+            width: 20px;
+            clip-path: circle();
+            color: white;
+            background-color: rgb(136, 36, 0);
+            border: none;
+          }
+          button:hover {
+            cursor: pointer;
+            background-color: rgb(189, 51, 2);
+          }
+          p {
+            margin-right: 10px;
+            font-size: clamp(1.1rem, 2vw, 1.2rem);
+            font-weight: 700;
+          }
+        }
+        h3 {
+          margin-bottom: 10px;
+        }
+      }
+      button {
+        background-color: rgba(231, 230, 230, 0.35);
+        border: none;
+        color: black;
+        max-width: 30px;
+        padding: 1px 5px;
+        font-size: 1.3rem;
+      }
+    }
+    img {
+      width: 150px;
+      margin-right: 10px;
+    }
+  }
+  #removeCartContainer {
+    background: none;
+    border: none;
+    font-size: 1.05rem;
+    margin-top: 15px;
+  }
+}
+.blockDisplay {
+  display: block;
+  animation: show;
+  animation-duration: 1s;
+}
+
+@keyframes show {
+  0% {
+    opacity: 0.5;
+    margin-top: 100%;
+    scale: 0.5;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    margin-top: 20px;
+  }
+}
+
+.picture {
+  position: fixed;
+  width: 300px;
+  object-fit: cover;
+  top: 50px;
+  left: 5rem;
+}
+
+@media (max-width: 768px) {
+  .containerSection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 425px) {
+  .containerSection {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    margin: 20px;
+  }
+  .cards {
+    min-width: 100%;
+  }
+  .cartContainer {
+    margin: 20px;
+    width: 90%;
+  }
+  .cart {
+    flex-direction: column;
+    line-height: 2;
+    img {
+      min-width: 80%;
+      max-height: 150px;
+      object-fit: fill;
+    }
+  }
+  .containerQuiz {
+    margin: 20px;
   }
 }

@@ -2519,26 +2519,83 @@ function initializeSlider() {
     slides[slideIndex].classList.add("displaySlide");
     intervalId = setInterval(nextSlide, 5000);
   }
-
 }
 function showSlide(index) {
-  if(index >= slides.length){
+  if (index >= slides.length) {
     slideIndex = 0;
-  }
-  else if(index < 0){
+  } else if (index < 0) {
     slideIndex = slides.length - 1;
   }
-  slides.forEach(slide => {
+  slides.forEach((slide) => {
     slide.classList.remove("displaySlide");
   });
-  slides[slideIndex].classList.add("displaySlide")
+  slides[slideIndex].classList.add("displaySlide");
 }
 function prevSlide() {
-  slideIndex --;
+  slideIndex--;
   showSlide(slideIndex);
   clearInterval(intervalId);
 }
 function nextSlide() {
-  slideIndex ++;
+  slideIndex++;
   showSlide(slideIndex);
 }
+
+// CALLBACK HELL = Situation in javascript where callbacks are nested within
+//                 other callbacks to the degree where the code is difficult to read.
+//                 Old pattern to handle asynchronous functions.
+//                 Use promises + async/await to avoid Callback Hell.
+
+// function task1(callback) {
+//   setTimeout(() => {
+//     console.log("Task 1 complete");
+//     callback();
+//   }, 1000);
+// }
+// function task2(callback) {
+//   setTimeout(() => {
+//     console.log("Task 2 complete");
+//     callback();
+//   }, 1000);
+// }
+// function task3() {
+//   console.log("Task 3 complete");
+// }
+// function task4() {
+//   console.log("Task 4 complete");
+// }
+// task1(() => {
+//   task2(() => {
+//     task3();
+//   });
+// });
+// console.log("All task complete");
+
+// PROMISE = An object that manages asynchronous operations.
+//           Wrap a Promise object around (asynchronous code)
+//           "I promise to return a value"
+//           PENDING -> RESOLVED OR REJECTED
+//           new Promise ((resolved, rejected) => {asynchronous code})
+
+// EXAMPLE
+
+function walkDog(callback) {
+  setTimeout(() => {
+    console.log("You walk the Dog");
+    callback();
+  }, 1000);
+}
+function cleanKitchen(callback) {
+  setTimeout(() => {
+    console.log("You clean the kitchen");
+    callback();
+  }, 1500);
+}
+function trashOut(callback) {
+  setTimeout(() => {
+    console.log("You take trash out");
+    callback();
+  }, 500);
+}
+
+walkDog(() => cleanKitchen(() => trashOut(() => console.log("You are done!"))));

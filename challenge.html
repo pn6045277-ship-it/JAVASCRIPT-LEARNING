@@ -56,7 +56,7 @@
       <input id="item" type="text" placeholder="Enter item name" />
       <button id="addItem">Add Item</button>
       <div class="list">
-        <ul></ul>
+        <ul class="ulContainer"></ul>
       </div>
       <p>Items added: <span id="addedItems">0</span></p>
       <p id="errorText"></p>
@@ -77,8 +77,8 @@
         <div class="displayContainer">
           <h2 class="quiz">
             How to create an account?<button class="getAnswer">
-              <i class="fa-solid fa-angle-down"></i>
-            </button><button class="hideAnswer">
+              <i class="fa-solid fa-angle-down"></i></button
+            ><button class="hideAnswer">
               <i class="fa-solid fa-angle-down"></i>
             </button>
           </h2>
@@ -120,8 +120,153 @@
       </div>
     </div>
 
-    <script src="challenge.js" >
+    <!-- SHOPPING CART PROJECT -->
 
-    </script>
+    <h1 id="ourProduct">Our products</h1>
+    <div class="cartDiv">
+      <button id="shoppingCartBtn">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
+      <p id="addedToCartCount"></p>
+    </div>
+    <section class="containerSection">
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (1).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">BLX300 MIC</h3>
+          <p class="objectDescription">Wireless combo System</p>
+          <p class="objectPrice"><strong>Ksh.<span>4000</span></strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (2).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">MIDI KEYBOARD</h3>
+          <p class="objectDescription">AKAI midi keyboard</p>
+          <p class="objectPrice"><strong>Ksh.<span>13500</span></strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (3).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">CONDENSER MIC</h3>
+          <p class="objectDescription">C-1 studio condenser</p>
+          <p class="objectPrice"><strong>Ksh.<span>12400</span> </strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (4).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">BNK 811 MIC</h3>
+          <p class="objectDescription">Wireless 4-in-1 System</p>
+          <p class="objectPrice"><strong>Ksh.<span>8000</span> </strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (5).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">UBL VM685 MIC</h3>
+          <p class="objectDescription">Wired UBL mic System</p>
+          <p class="objectPrice"><strong>Ksh.<span>4500</span> </strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (6).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">UBL 2-in-1 MIC</h3>
+          <p class="objectDescription">Wireless Receiverless Microphone</p>
+          <p class="objectPrice"><strong>Ksh.<span>9300</span></strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (4).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">BNK 811 MIC</h3>
+          <p class="objectDescription">Wireless 4-in-1 System</p>
+          <p class="objectPrice"><strong>Ksh.<span>8000</span></strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="cards">
+        <img
+          class="objectPic"
+          src="pics/shop (1).jpg"
+          alt="Facebook logo picture"
+          loading="lazy"
+        />
+        <div class="itemDescription">
+          <h3 class="objectName">BLX300 SHURE MIC</h3>
+          <p class="objectDescription">Wireless 2-in-1 System High frequency and a high pick Microphone </p>
+          <p class="objectPrice"><strong>Ksh.10500</strong></p>
+          <button class="addCartBtn">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CART ITEMS SECTION  -->
+    <div class="cartContainer">
+      <h2>Shopping Cart <span id="ItemsAddedDisplay"></span></h2>
+      <div class="cartItems"></div>
+      <button id="removeCartContainer"><i class="fa-solid fa-arrow-left-long"></i> Back to Shop</button>
+    </div>
+
+    <script src="challenge.js"></script>
   </body>
 </html>
