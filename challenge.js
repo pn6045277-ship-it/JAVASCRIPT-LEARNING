@@ -228,7 +228,7 @@ addCartBtn.forEach((button) => {
       cartDiv.appendChild(removeItemButton);
     } else {
       searchResult.quantity += 1;
-      document.querySelector(".cart[data-product = ']")
+      document.querySelector(".cart[data-product = ']");
       quantityAdded.textContent = searchResult.quantity;
     }
   });
@@ -289,3 +289,54 @@ if (foundItem !== undefined) {
   foundItem.price += 200;
   console.log(foundItem.price);
 }
+
+// STUDENT RECORDS CODE
+
+const stdName = document.getElementById("stdName");
+const addStd = document.getElementById("addStd");
+const addedStudentContainer = document.querySelector(".addedStd");
+const noStudentError = document.querySelector("#noStudentError");
+const studentStore = [];
+
+addStd.addEventListener("click", () => {
+  addStudent(stdName.value, studentStore, addedStudentContainer);
+});
+
+function addStudent(name, array, container) {
+  array.push(name);
+  displayStudent(name, container);
+}
+
+function displayStudent(name, container) {
+  if (name.trim() === "") {
+    container.querySelector("#noStudentError").style.color = "red";
+    stdName.value = "";
+    stdName.focus();
+  } else {
+    container.querySelector("#noStudentError").style.display = "none";
+    const student = document.createElement("li");
+    const studentName = document.createElement("p");
+    const button = document.createElement("button");
+    studentName.textContent = name.trim();
+    button.textContent = "Remove";
+    student.appendChild(studentName);
+    student.appendChild(button);
+    container.appendChild(student);
+    stdName.value = "";
+    stdName.focus();
+    console.log(studentStore);
+
+    button.addEventListener("click", () => {
+      clearStudent(button);
+    });
+  }
+}
+
+function clearStudent(button) {
+  let name = button.closest("li").querySelector("p");
+  name = name.textContent;
+  studentStore.splice(indexOf(name), 1);
+  noStudentError.style.display = "block";
+}
+
+console.log(studentStore);
